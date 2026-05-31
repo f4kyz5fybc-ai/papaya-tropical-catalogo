@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plátano Papaya Tropical</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #fff7ef, #ffe1d8);
+      color: #3b2a2a;
+    }
+
+    header {
+      padding: 28px 18px;
+      text-align: center;
+      background: rgba(255, 250, 246, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(120, 40, 60, 0.08);
+    }
+
+    .brand {
+      font-size: 26px;
+      color: #8b2f4b;
+      letter-spacing: 1.5px;
+      font-weight: bold;
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #8a6f69;
+    }
+
+    nav {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #8b2f4b;
+      border: 1px solid #e8b7aa;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      background: #fffaf6;
+    }
+
+    section {
+      padding: 42px 18px;
+      max-width: 960px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 54px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.1;
+      color: #7a2442;
+      margin: 0;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #6f514c;
+      max-width: 620px;
+      margin: 20px auto;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      background: #8b2f4b;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(139, 47, 75, 0.22);
+      margin: 6px;
+    }
+
+    .btn.secondary {
+      background: #fffaf6;
+      color: #8b2f4b;
+      border: 1px solid #e8b7aa;
+      box-shadow: none;
+    }
+
+    .card-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #f0c7bd;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(120, 40, 60, 0.12);
+      margin-top: 24px;
+    }
+
+    h2 {
+      color: #7a2442;
+      font-size: 34px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #7a5b55;
+      font-size: 16px;
+      margin-bottom: 26px;
+    }
+
+    .category-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .category-buttons button {
+      border: 1px solid #e8b7aa;
+      background: #fffaf6;
+      color: #8b2f4b;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .game-card {
+      min-height: 190px;
+      background: #fffaf6;
+      border-radius: 24px;
+      border: 1px solid #f0c7bd;
+      padding: 28px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 24px;
+      line-height: 1.35;
+      color: #4a3330;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      background: #fffaf6;
+      border: 1px solid #f0c7bd;
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(120, 40, 60, 0.08);
+    }
+
+    .product h3 {
+      color: #8b2f4b;
+      font-size: 22px;
+      margin: 8px 0;
+    }
+
+    .price {
+      font-size: 24px;
+      color: #7a2442;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f8d8cf;
+      color: #7a2442;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .hotel-box {
+      background: linear-gradient(135deg, #fffaf6, #ffe8df);
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid #f0c7bd;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .step {
+      background: #fffaf6;
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid #f0c7bd;
+    }
+
+    footer {
+      text-align: center;
+      padding: 34px 18px;
+      color: #8a6f69;
+      font-size: 14px;
+    }
+
+    .age-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #8a6f69;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .game-card {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">PLÁTANO PAPAYA TROPICAL</div>
+    <div class="tagline">Juegos y experiencias elegantes para parejas</div>
+
+    <nav>
+      <a href="#juego">Juego online</a>
+      <a href="#productos">Productos</a>
+      <a href="#hoteles">Hoteles</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Una cita diferente empieza con una carta.</h1>
+    <p>
+      Juegos digitales y físicos para parejas que quieren reír, conversar,
+      salir de la rutina y crear momentos especiales con estilo.
+    </p>
+
+    <a href="#juego" class="btn">Jugar ahora</a>
+    <a href="#productos" class="btn secondary">Ver productos</a>
+
+    <div class="age-note">+18 · Venta responsable · Contenido no explícito</div>
+  </section>
+
+  <section id="juego">
+    <h2>Papaya Tropical Online</h2>
+    <p class="section-subtitle">
+      Elige una categoría y descubre una carta para vuestra cita.
+    </p>
+
+    <div class="card-box">
+      <div class="category-buttons">
+        <button onclick="setCategory('romantico')">Romántico</button>
+        <button onclick="setCategory('divertido')">Divertido</button>
+        <button onclick="setCategory('conexion')">Conexión</button>
+        <button onclick="setCategory('sorpresa')">Sorpresa</button>
+      </div>
+
+      <div class="game-card" id="gameCard">
+        Elige una categoría y pulsa “Sacar carta”.
+      </div>
+
+      <div style="text-align:center;">
+        <button class="btn" onclick="newCard()">Sacar carta</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="productos">
+    <h2>Productos disponibles</h2>
+    <p class="section-subtitle">
+      Juegos para regalar, compartir o preparar una noche diferente.
+    </p>
+
+    <div class="grid">
+      <div class="product">
+        <span class="badge">Juego para parejas</span>
+        <h3>Verdad o Reto</h3>
+        <p>Preguntas y retos para reír, conversar y romper la rutina.</p>
+        <div class="price">8 €</div>
+        <a class="btn" href="#contacto">Pedir</a>
+      </div>
+
+      <div class="product">
+        <span class="badge">Regalo original</span>
+        <h3>Drunk With You</h3>
+        <p>Un juego divertido para una cita en casa con complicidad.</p>
+        <div class="price">8 €</div>
+        <a class="btn" href="#contacto">Pedir</a>
+      </div>
+
+      <div class="product">
+        <span class="badge">Conversación</span>
+        <h3>Baraja para Citas</h3>
+        <p>Cartas para hablar, descubrir y crear momentos especiales.</p>
+        <div class="price">8 €</div>
+        <a class="btn" href="#contacto">Pedir</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hoteles">
+    <h2>Para hoteles y apartamentos</h2>
+
+    <div class="hotel-box">
+      <h3 style="color:#8b2f4b; font-size:26px;">Experiencias románticas para habitaciones</h3>
+      <p style="font-size:17px; line-height:1.5;">
+        Ofrece a tus huéspedes un detalle diferente: juegos de conexión,
+        packs para parejas y acceso mediante QR a Papaya Tropical Online.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <strong>1. Pack físico</strong>
+          <p>Juego preparado con presentación elegante.</p>
+        </div>
+
+        <div class="step">
+          <strong>2. QR digital</strong>
+          <p>Acceso a cartas online para jugar desde el móvil.</p>
+        </div>
+
+        <div class="step">
+          <strong>3. Experiencia</strong>
+          <p>Una estancia más especial, romántica y recordable.</p>
+        </div>
+      </div>
+
+      <a class="btn" href="#contacto">Solicitar propuesta</a>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p class="section-subtitle">
+      Disponible en Sevilla · Envíos a toda España
+    </p>
+
+    <div class="card-box" style="text-align:center;">
+      <p style="font-size:18px;">
+        Para pedidos, packs o colaboraciones con hoteles:
+      </p>
+
+      <a class="btn" href="https://www.instagram.com/" target="_blank">Instagram</a>
+      <a class="btn secondary" href="https://wa.me/34600000000" target="_blank">WhatsApp</a>
+
+      <p class="age-note">
+        Cambia el número de WhatsApp en el código por el tuyo.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Plátano Papaya Tropical · Juegos y experiencias para parejas adultas<br>
+    +18 · Venta responsable
+  </footer>
+
+  <script>
+    let currentCategory = "romantico";
+
+    const cards = {
+      romantico: [
+        "Decid tres cosas que os gustan del otro.",
+        "Recordad vuestra primera impresión.",
+        "Elegid una canción para este momento.",
+        "Contad un recuerdo bonito juntos.",
+        "Decid un plan que os gustaría vivir este mes."
+      ],
+
+      divertido: [
+        "Inventad un nombre para vuestra cita de hoy.",
+        "Imitad cómo sería vuestra relación en una película.",
+        "Cada uno propone un plan loco pero posible.",
+        "Decid quién sería mejor organizando una escapada sorpresa.",
+        "Inventad un brindis divertido para esta noche."
+      ],
+
+      conexion: [
+        "¿Qué pequeño detalle te hace sentir querido/a?",
+        "¿Qué conversación os gustaría tener más a menudo?",
+        "¿Qué os gustaría mejorar como equipo?",
+        "¿Qué momento reciente os hizo sentir cerca?",
+        "¿Qué significa para vosotros una cita perfecta?"
+      ],
+
+      sorpresa: [
+        "Cada uno elige una pregunta para el otro.",
+        "Decid una palabra secreta para esta noche.",
+        "Planificad una mini cita de 20 minutos.",
+        "Elegid juntos un destino imaginario.",
+        "Terminad la frase: ‘Me encanta cuando tú…’"
+      ]
+    };
+
+    function setCategory(category) {
+      currentCategory = category;
+      document.getElementById("gameCard").innerText =
+        "Categoría elegida. Pulsa “Sacar carta”.";
+    }
+
+    function newCard() {
+      const list = cards[currentCategory];
+      const randomIndex = Math.floor(Math.random() * list.length);
+      document.getElementById("gameCard").innerText = list[randomIndex];
+    }
+  </script>
+
+</body>
+</html>
